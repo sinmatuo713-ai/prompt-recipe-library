@@ -201,7 +201,7 @@ details.src pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-siz
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var VER='v1.7 (10/23 04:40)';
+var VER='v1.8 (12/10 22:45)';
 var KP='name_plot_v1',KW='name_works_v2',KS='name_set_v1',CK='later_cloud_v1';
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -230,9 +230,9 @@ function copy(text,msg){
 /* ---------- 取り込み ---------- */
 function splitPages(txt){
  var lines=txt.replace(/\r/g,'').split('\n'),out=[],buf=[],next=1;
- var re=/^\s*[-－―━─_=＝]{5,}\s*(\d+)?\s*$/;
+ var re=/^[\s　]*[-－―━─_=＝ー—–‐‑ｰ~〜～]{4,}[\s　]*[#＃]?[\s　]*(?:[PpＰｐ][\s　]*)?([0-9０-９]+)?[\s　]*(?:P|p|Ｐ|ｐ|ページ|頁)?[\s　]*[-－―━─_=＝ー—–‐‑ｰ]*[\s　]*$/;
  lines.forEach(function(l){var m=l.match(re);
-  if(m){var n=m[1]?+m[1]:next;out.push({n:n,text:buf.join('\n').trim()});buf=[];next=n+1}else buf.push(l)});
+  if(m){var n=m[1]?+m[1].replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}):next;out.push({n:n,text:buf.join('\n').trim()});buf=[];next=n+1}else buf.push(l)});
  var rest=buf.join('\n').trim();if(rest)out.push({n:next,text:rest});
  return out}
 var CRY=/^[ァ-ヶーッ゛゜！？!?…・、。\s　]+$/;
