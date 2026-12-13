@@ -501,6 +501,7 @@ html[data-theme="dark"] .wk .ev{color:#1e1b24}
 .wk .dt{position:absolute;bottom:6px;width:7px;height:7px;border-radius:50%;background:var(--c);pointer-events:none}
 .trx{margin-top:6px}.trx .trt{font-size:16px;font-weight:800;margin:6px 0 4px}.trx h4{margin:16px 0 6px;font-size:14px;font-weight:800;color:var(--accent-text)}.trx p{margin:0 0 6px;font-size:14.5px;line-height:1.75}.trx p.nt{color:var(--muted);font-size:12.5px}
 
+.pcs{height:1px;grid-column:1/-1}
 #list.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #list.g.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 #list.g>:not(.sw){grid-column:1/-1}
@@ -562,7 +563,7 @@ body.calmode .wk .c{min-height:44px!important}
 <script>
 (function(){
 'use strict';
-var VER='later v3.41',DATE='2026-11-08 17:45';
+var VER='later v3.42',DATE='2026-12-14 08:40';
 var KI='later_items_v1',KC='later_cats_v1',KT='later_theme',KB='later_last_backup';
 var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -748,7 +749,7 @@ function cinRel(it){var o=openSheet('公開日','<label class="l">公開日（�
  $('#rlS',o).onclick=function(){done($('#rlD',o).value)};$('#rlC',o).onclick=function(){done('')}}
 function cinCard(it){var g=cinFilm(it),c=ccOf(it),ps=it.cp||imgsOf(it)[0]||(g&&g.poster)||'';
  return '<div class="sw" data-id="'+it.id+'"><div class="card cn2'+(ui.sel&&ui.sel[it.id]?' sel':'')+(it.star?' pin':'')+'" data-id="'+it.id+'" style="--c:'+c.c+'">'+(ui.sel?'<span class="ck">'+IC_CHK+'</span>':'')+
-  '<div class="cpo">'+'<svg class="ph" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2.500-4 3 4 3-4 3 4 3-4 2.500 4"/><path d="M10 12.500l4 2-4 2z"/></svg><i class="pl">＋</i>'+(ps?'<img decoding="sync" referrerpolicy="no-referrer" src="'+esc(ps)+'" alt=""'+(cinTf(it)?' style="'+cinTf(it)+'"':'')+' onerror="this.remove()">':'')+'</div>'+
+  '<div class="cpo">'+'<svg class="ph" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l2.500-4 3 4 3-4 3 4 3-4 2.500 4"/><path d="M10 12.500l4 2-4 2z"/></svg><i class="pl">＋</i>'+(ps?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(ps)+'" alt=""'+(cinTf(it)?' style="'+cinTf(it)+'"':'')+' onerror="this.remove()">':'')+'</div>'+
   '<div class="pb"><b class="cti">'+esc(it.title)+'</b><div class="cts" data-id="'+it.id+'">'+cinTimes(it)+'</div></div>'+
   '<button class="stb rf'+(CINP?' spin':'')+'" data-cr="1" aria-label="上映時刻を更新" type="button"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></button>'+
   '<button class="stb'+(it.star?' on':'')+'" data-a="star" aria-label="重要" type="button">'+(it.star?'★':'☆')+'</button>'+
@@ -797,7 +798,7 @@ function cinAdd(){
   var it={id:uid(),url:'',title:t,sum:t,cat:'cinema',f:{},tags:[],note:'',ts:Date.now(),done:false};if(c.poster)it.imgs=[c.poster];if(c.exact)it.cinT=t;if(c.rel)it.rel=c.rel;if(c.fid)it.fid=c.fid;
   items.unshift(it);saveItems();up(it);render();toast('「'+t.slice(0,16)+'」を追加しました');
   if(!c.poster&&c.fid&&cfg())api('/cinema/poster?fid='+c.fid).then(function(r){if(r&&r.poster){it.imgs=[r.poster];saveItems();up(it);render()}}).catch(function(){});return true}
- function row(c,i){var done=has(c.title);return '<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">'+(c.poster?'<img referrerpolicy="no-referrer" src="'+esc(c.poster)+'" alt="" style="width:36px;height:50px;object-fit:cover;border-radius:6px;flex:none" onerror="this.remove()">':'')+'<div style="flex:1;min-width:0;font-weight:700;font-size:13px;color:var(--text)">'+esc(c.title)+'<div style="font-weight:400;font-size:10.5px;color:var(--muted);margin-top:2px">'+(c.kind==='now'?esc(c.fm||'上映中'):(c.rel?md(c.rel)+' 公開':''))+'</div></div><button class="btn'+(done?'':' pri')+'" type="button" data-ci="'+i+'"'+(done?' disabled':'')+' style="flex:none">'+(done?'追加済':'追加')+'</button></div>'}
+ function row(c,i){var done=has(c.title);return '<div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">'+(c.poster?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(c.poster)+'" alt="" style="width:36px;height:50px;object-fit:cover;border-radius:6px;flex:none" onerror="this.remove()">':'')+'<div style="flex:1;min-width:0;font-weight:700;font-size:13px;color:var(--text)">'+esc(c.title)+'<div style="font-weight:400;font-size:10.5px;color:var(--muted);margin-top:2px">'+(c.kind==='now'?esc(c.fm||'上映中'):(c.rel?md(c.rel)+' 公開':''))+'</div></div><button class="btn'+(done?'':' pri')+'" type="button" data-ci="'+i+'"'+(done?' disabled':'')+' style="flex:none">'+(done?'追加済':'追加')+'</button></div>'}
  function paint(){var C=cinCands();LST_=C;var q=$('#caT',o).value.trim(),S=$('#caS',o),L=$('#caL',o),U=$('#caU',o);
   if(q.length>=2){var m=[];C.forEach(function(c,i){if(cinSim(q,c.title))m.push(i)});S.innerHTML=m.length?'<div class="note" style="margin:6px 0 0">候補（タップで追加）</div>'+m.slice(0,6).map(function(i){return row(C[i],i)}).join(''):'<div class="note" style="margin:6px 0 0">一覧に見つかりません。このまま「追加」で登録できます。</div>'}else S.innerHTML='';
   var nw=[],upc=[];C.forEach(function(c,i){(c.kind==='now'?nw:upc).push(i)});
@@ -880,7 +881,7 @@ function cinPanel(it){var h='<div class="cin" data-cin>';
  if(!CIN){h+=CINP?'<div class="ch">上映時刻を取得しています…（10秒ほどかかります）</div>':'<div class="ch">取得できませんでした：'+esc(CINERR||'通信を確認してください')+'</div><div class="ft2"><button type="button" data-cr="1">もう一度</button></div>';return h+'</div>'}
  var f=cinFilm(it),now=new Date(),nm=now.getHours()*60+now.getMinutes(),isT=CIN.date===new Date(Date.now()+9*36e5).toISOString().slice(0,10);
  h+='<div class="ch">'+esc(CIN.theater)+' ・ 今日 '+esc(CIN.md)+'</div>';
- if(f){var nx=false,ps=f.poster||imgsOf(it)[0]||'';h+='<div style="display:flex;gap:10px">'+(ps?'<img class="po" referrerpolicy="no-referrer" src="'+esc(ps)+'" alt="" onerror="this.remove()">':'')+'<div style="flex:1;min-width:0"><div style="font-weight:700;margin-bottom:2px">'+esc(f.title)+'</div>';
+ if(f){var nx=false,ps=f.poster||imgsOf(it)[0]||'';h+='<div style="display:flex;gap:10px">'+(ps?'<img loading="lazy" decoding="async" class="po" referrerpolicy="no-referrer" src="'+esc(ps)+'" alt="" onerror="this.remove()">':'')+'<div style="flex:1;min-width:0"><div style="font-weight:700;margin-bottom:2px">'+esc(f.title)+'</div>';
   f.shows.forEach(function(s){h+='<div class="fr"><span class="fm">'+esc(s.fmt)+'</span><div class="ts">'+s.times.map(function(t){var p=t.split(':'),m=+p[0]*60+ +p[1],past=isT&&m<nm,cl='';if(past)cl='p';else if(!nx){nx=true;cl='n'}return '<span class="'+cl+'">'+esc(t)+'</span>'}).join('')+'</div></div>'});
   h+='</div></div>';if(it.cinT)h+='<div class="ft2"><button type="button" data-cp="">作品の選び直し</button></div>'}
  else{h+='<div class="ch" style="margin-bottom:0">'+(it.cinT?'選んだ作品が今日はありません。':'今日の上映に、この作品は見つかりませんでした。')+' 作品名が違う場合は、下から選べます。</div><div class="pk">'+(CIN.films||[]).map(function(x){return '<button type="button" data-cp="'+esc(x.title)+'">'+esc(x.title)+'</button>'}).join('')+'</div>'}
@@ -1079,7 +1080,7 @@ function avHtml(it,c){
  if(it.src==='shot')return '<div class="av sh">'+ico(c,40)+'</div>';
  var nm=(it.author||it.title||'?').trim(),ch=Array.from(nm)[0]||'?',img='';
  if(it.av)img=it.av;else{var h=host(it.url);if(h&&!/(^|\.)(x|twitter)\.com$/.test(h)&&!/instagram\.com$/.test(h))img='https://www.google.com/s2/favicons?domain='+encodeURIComponent(h)+'&sz=64'}
- return '<div class="av">'+esc(ch)+(img?'<img decoding="sync" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="" onerror="this.remove()">':'')+'<u style="color:'+esc(c.c)+'">'+icSvg(c.i)+'</u></div>'}
+ return '<div class="av">'+esc(ch)+(img?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(img)+'" alt="" onerror="this.remove()">':'')+'<u style="color:'+esc(c.c)+'">'+icSvg(c.i)+'</u></div>'}
 function nowHM(){var n=new Date();return ('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}
 function wd(s){var p=s.split('-');return '日月火水木金土'[new Date(+p[0],+p[1]-1,+p[2]).getDay()]}
 function dateTile(it){var f=it.f||{},d=f.date;if(!d||!/^(event|sale|movie)$/.test(it.cat))return '';
@@ -1168,15 +1169,15 @@ function card(it){
  if(ui.lay==='grid'&&ui.cat!=='cinema'&&ui.cat!=='bjd')return gcard(it);
  return cardL(it)}
 function thumbOf(it){var u=it.cp||(imgsOf(it)||[])[0]||'';if(!u&&it.cat==='cinema'){try{var g=cinFilm(it);u=g&&g.poster||''}catch(e){}}return u}
-function gridCols(){var w=($('#list')||{}).clientWidth||innerWidth;return w>=520?4:3}
+var gS=0;function gridCols(){var w=($('#list')||{}).clientWidth||innerWidth;return w>=520?4:3}
 function gcard(it){
  var c=ccOf(it),f=it.f||{},isShot=it.src==='shot',date=f.date,end=date&&f.end&&f.end>date?f.end:null;
  var imgs=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]),tu=thumbOf(it);
  var ttl=isShot?(it.name||f.name||(it.title||'').slice(0,30)||'スクショ'):(f.name||it.title||it.sum||it.author||host(it.url)||'(無題)');
  if(/^https?:\/\//.test(ttl))ttl=host(ttl)||'(無題)';
- var L=$('#list'),cols=gridCols(),S=Math.floor(((L&&L.clientWidth)||innerWidth-32)-(cols-1)*8)/cols;S=Math.max(80,Math.floor(S));
+ if(!gS){var L=$('#list'),cols=gridCols();gS=Math.max(80,Math.floor((((L&&L.clientWidth)||innerWidth-32)-(cols-1)*8)/cols))}var S=gS;
  var m='';
- if(tu){var cr=isShot&&imgs[0]===tu&&it.crops&&it.crops[0];m='<img decoding="async" referrerpolicy="no-referrer" src="'+esc(tu)+'" alt=""'+(cr?' style="'+cropStyle(cr,S)+'"':'')+' onerror="this.remove()">'}
+ if(tu){var cr=isShot&&imgs[0]===tu&&it.crops&&it.crops[0];m='<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(tu)+'" alt=""'+(cr?' style="'+cropStyle(cr,S)+'"':'')+' onerror="this.remove()">'}
  var fb='<span class="gfb">'+ico(c,34)+'</span>';
  var tag=(ui.cat==='all'?'<span class="gcat" style="--c:'+esc(c.c)+'">'+ico(c,13)+'</span>':'');
  var dchip=date?'<span class="gd">'+md(date)+(end?'〜':'')+'</span>':'';
@@ -1191,7 +1192,7 @@ function crow(it){
  var sub=[];if(date)sub.push(md(date)+'（'+wd(date)+'）'+(end?'〜'+md(end):''));if(tm)sub.push(tm);if(ui.cc==null)sub.push(c.n);
  var cdb=date?cdBadge(it,date,end):'';
  return '<div class="sw" data-id="'+it.id+'"><div class="card cr'+(ui.sel&&ui.sel[it.id]?' sel':'')+(it.star?' pin':'')+(isEnded(it)?' ended':'')+'" data-id="'+it.id+'" style="--c:'+c.c+'">'+(ui.sel?'<span class="ck">'+IC_CHK+'</span>':'')+
-  (function(){var tu=thumbOf(it),im=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]),cr=isShot&&im[0]===tu&&it.crops&&it.crops[0];return '<span class="cri'+(tu?' th':'')+'">'+ico(c,20)+(tu?'<img decoding="async" referrerpolicy="no-referrer" src="'+esc(tu)+'" alt=""'+(cr?' style="'+cropStyle(cr,44)+'"':'')+' onerror="this.parentNode.classList.remove(\'th\');this.remove()">':'')+'</span>'})()+'<div class="crb"><div class="crt">'+esc(ttl)+'</div><div class="crm">'+esc(sub.join(' ・ '))+'</div></div>'+cdb+
+  (function(){var tu=thumbOf(it),im=it.imgs&&it.imgs.length?it.imgs:(it.img?[it.img]:[]),cr=isShot&&im[0]===tu&&it.crops&&it.crops[0];return '<span class="cri'+(tu?' th':'')+'">'+ico(c,20)+(tu?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(tu)+'" alt=""'+(cr?' style="'+cropStyle(cr,44)+'"':'')+' onerror="this.parentNode.classList.remove(\'th\');this.remove()">':'')+'</span>'})()+'<div class="crb"><div class="crt">'+esc(ttl)+'</div><div class="crm">'+esc(sub.join(' ・ '))+'</div></div>'+cdb+
   '<button class="stb mo" data-a="more" aria-label="メニュー" type="button"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></button></div></div>'}
 function cardL(it){
  if(it.cat==='cinema')return cinCard(it);
@@ -1215,7 +1216,7 @@ function cardL(it){
  var seenT={};chips=chips.replace(/<span class="tg k(?: gn)?">([^<]*)<\/span>/g,function(m,t){if(seenT[t])return '';seenT[t]=1;return m});
  chips=catChip+chips;
  if(it.cat==='cinema'&&cfg())chips='<span class="tg k cn'+(ui.cin&&ui.cin[it.id]?' on':'')+'" data-a="cin">'+'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>上映<b>▼</b></span>'+chips;
- var tiles='';if(imgs.length){var sh=imgs.slice(0,16),more=0;tiles='<div class="tw"><div class="tiles'+(isShot?' sh':'')+'">'+sh.map(function(u,i){return '<div data-i="'+i+'"><img decoding="sync" referrerpolicy="no-referrer" src="'+esc(u)+'" alt=""'+(isShot&&it.crops&&it.crops[i]?' data-cr="'+[it.crops[i].x,it.crops[i].y,it.crops[i].w,it.crops[i].h].join(',')+'" style="'+cropStyle(it.crops[i],88)+'"':'')+' onerror="this.parentNode.remove()">'+((it.xs||[]).indexOf(u)>=0?'<i class="xb"><b></b></i>':'')+(i===2&&more>0?'<em>+'+more+'</em>':'')+'</div>'}).join('')+'</div><div class="addt" data-add aria-label="画像を追加">＋</div></div>'}
+ var tiles='';if(imgs.length){var sh=imgs.slice(0,16),more=0;tiles='<div class="tw"><div class="tiles'+(isShot?' sh':'')+'">'+sh.map(function(u,i){return '<div data-i="'+i+'"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(u)+'" alt=""'+(isShot&&it.crops&&it.crops[i]?' data-cr="'+[it.crops[i].x,it.crops[i].y,it.crops[i].w,it.crops[i].h].join(',')+'" style="'+cropStyle(it.crops[i],88)+'"':'')+' onerror="this.parentNode.remove()">'+((it.xs||[]).indexOf(u)>=0?'<i class="xb"><b></b></i>':'')+(i===2&&more>0?'<em>+'+more+'</em>':'')+'</div>'}).join('')+'</div><div class="addt" data-add aria-label="画像を追加">＋</div></div>'}
  var h2=(it.handle&&!isShot)?'<span class="h">@'+esc(it.handle)+'</span>':'';
  return '<div class="sw" data-id="'+it.id+'">'+
   '<div class="card'+(ui.sel&&ui.sel[it.id]?' sel':'')+(it.star?' pin':'')+(isEnded(it)?' ended':'')+(/^(event|movie|sale)$/.test(it.cat)?'':' tn')+(canRemind(it)?' hb':'')+(canTr(it)?' ht':'')+'" data-id="'+it.id+'" style="--c:'+c.c+'">'+(ui.sel?'<span class="ck">'+IC_CHK+'</span>':'')+(dtl||avHtml(it,c))+
@@ -1289,7 +1290,12 @@ function calView(){
   h+='<div class="gh">'+md(ui.day)+'（'+WD[new Date(ui.day.replace(/-/g,'/')).getDay()]+'）<b>'+dl.length+'件</b></div>'+(dl.length?dl.sort(function(a,b){return cmpT(a,b,ui.day)}).map(card).join(''):'<div class="note" style="text-align:center;margin:14px 0">予定なし</div>')}
  else h+='<div class="note" style="text-align:center;margin:14px 0">日付をタップすると、その日の予定が出ます</div>';
  return h}
-function paintCards(a){var L=$('#list'),n=24,tk=(L._tk||0)+1;L._tk=tk;L.innerHTML=a.slice(0,n).map(card).join('');if(a.length>n){var i=n;(function more(){if(L._tk!==tk||i>=a.length)return;L.insertAdjacentHTML('beforeend',a.slice(i,i+24).map(card).join(''));i+=24;if(window.requestIdleCallback)requestIdleCallback(more,{timeout:250});else setTimeout(more,50)})()}}
+var pcIO=null;
+function paintCards(a){var L=$('#list'),g=ui.lay==='grid',n=g?36:20,tk=(L._tk||0)+1;L._tk=tk;if(pcIO){pcIO.disconnect();pcIO=null}
+ L.innerHTML=a.slice(0,n).map(card).join('');if(a.length<=n)return;var i=n;
+ var more=function(){if(L._tk!==tk||i>=a.length){if(pcIO){pcIO.disconnect();pcIO=null}return}var old=L.querySelector('.pcs');if(old)old.remove();L.insertAdjacentHTML('beforeend',a.slice(i,i+n).map(card).join(''));i+=n;if(i<a.length)watch()};
+ var watch=function(){L.insertAdjacentHTML('beforeend','<div class="pcs" aria-hidden="true"></div>');var sn=L.querySelector('.pcs');if(!('IntersectionObserver' in window)){setTimeout(more,80);return}if(!pcIO)pcIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pcIO.unobserve(e.target);more()}})},{rootMargin:'1200px 0px'});pcIO.observe(sn)};
+ watch()}
 function tdLine(txt,right){var d=new Date(),w=WD[d.getDay()];return '<div class="tdl"><span>本日 '+(d.getMonth()+1)+'/'+d.getDate()+'（'+w+'）'+(txt||'')+'</span>'+(right||'')+'</div>'}
 var CIN_URL='https://theater.aeoncinema.com/theaters/chofu/';
 function cinSite(){return '<a class="tdk" href="'+CIN_URL+'?date='+todayS().replace(/-/g,'')+'" target="_blank" rel="noopener" aria-label="シアタス調布の公式サイトで本日のスケジュールを見る"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>公式サイト</a>'}
@@ -1298,7 +1304,7 @@ function openShop(u){var tb=/^https?:\/\/([^\/]*\.)?(tb\.cn|taobao\.com|tmall\.c
  var hid=false,hf=function(){if(document.hidden)hid=true};document.addEventListener('visibilitychange',hf);toast('淘宝アプリを開きます…');
  location.href='taobao://'+u.replace(/^https?:\/\//,'');
  setTimeout(function(){document.removeEventListener('visibilitychange',hf);if(!hid&&!document.hidden)window.open(u,'_blank','noopener')},1800)}
-function renderList(){layCls();renderList0();if(ui.cat==='bjd')$('#list').insertAdjacentHTML('afterbegin',tdLine('')+'<button class="cadd" type="button" data-bjdadd="1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>追加</button>');
+function renderList(){gS=0;layCls();renderList0();if(ui.cat==='bjd')$('#list').insertAdjacentHTML('afterbegin',tdLine('')+'<button class="cadd" type="button" data-bjdadd="1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>追加</button>');
  if(ui.cat==='cinema'){ui.cs=cinSig();
  if(cfg()){var w0=!CIN||Date.now()-CINt>=18e5;var pr=cinLoad(false);if(w0)cinSpin(true);var fin=function(){cinSpin(false);if(ui.cat==='cinema'&&cinSig()!==ui.cs)renderList();else cinRefresh()};pr.then(fin,fin)}
  $('#list').insertAdjacentHTML('afterbegin',tdLine('の上映時刻'+(CIN&&CIN.date&&CIN.date!==todayS()?'（取得は '+md(CIN.date)+' 分・更新ボタンで最新に）':''),cinSite())+'<button class="cadd" type="button" data-cinadd="1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>観たい映画を追加</button>')}}
